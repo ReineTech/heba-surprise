@@ -1,0 +1,194 @@
+:root {
+    --primary: #d4af37;
+    --bg-dark: #0f172a;
+    --bg-light: #1e293b;
+    --text-light: #f8fafc;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #2e1065 100%);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.night-sky {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+    animation: animateTwinkle 50s linear infinite;
+}
+
+@keyframes animateTwinkle {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+.glass-card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 600px;
+    width: 90%;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .glass-card {
+        padding: 50px;
+        width: 85%;
+    }
+}
+
+.glass-card.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+h1 {
+    font-family: 'Aref Ruqaa', serif;
+    color: var(--primary);
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2.8em;
+    }
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+@media (min-width: 768px) {
+    p {
+        font-size: 1.3em;
+        margin-bottom: 30px;
+    }
+}
+
+.highlight {
+    color: #fde047;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+@media (min-width: 768px) {
+    .highlight {
+        font-size: 1.5em;
+    }
+}
+
+.btn {
+    background: linear-gradient(45deg, #d4af37, #fde047);
+    color: #1a1a1a;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    outline: none;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(212, 175, 55, 0.5);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.memory-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .memory-img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+.audio-control {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 1.2em;
+    transition: 0.3s;
+}
+
+.audio-control:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.crescent {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 40px;
+    color: var(--primary);
+    opacity: 0.8;
+    z-index: 5;
+    animation: pulse 4s infinite alternate;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+}
+
+@media (min-width: 768px) {
+    .crescent {
+        top: 30px;
+        left: 30px;
+        font-size: 60px;
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1) rotate(-10deg); opacity: 0.6; }
+    100% { transform: scale(1.1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.9)); }
+}
